@@ -60,13 +60,13 @@ require_once __DIR__ . '/includes/navbar.php';
         </div>
     </div>
 
-    <!-- Capstone & Tech Specifications -->
+    <!-- System & Tech Specifications -->
     <div class="card border-0 bg-body-tertiary rounded-4 p-4 p-lg-5 mb-5">
         <div class="row align-items-center g-4">
             <div class="col-lg-6">
                 <h3 class="fw-bold mb-3">Engineered for Academic Excellence & Practical Utility</h3>
                 <p class="text-body-secondary mb-4">
-                    HireHub is developed as a comprehensive web-based Capstone Project demonstrating enterprise design patterns in pure procedural PHP 8 with PDO and MySQL. It features zero-external-SMTP dependency, simulated verification loops, and role-based access control.
+                    HireHub is developed as a comprehensive web-based recruitment portal demonstrating enterprise design patterns in pure procedural PHP 8 with PDO and MySQL. It features zero-external-SMTP dependency, simulated verification loops, and role-based access control.
                 </p>
                 <div class="row g-3">
                     <div class="col-sm-6">

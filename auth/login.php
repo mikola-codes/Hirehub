@@ -57,9 +57,9 @@ require_once __DIR__ . '/../includes/navbar.php';
                     </div>
                 </form>
 
-                <!-- Defense Demo Quick-Fill Section -->
+                <!-- Demo Quick-Fill Section -->
                 <div class="mt-4 pt-3 border-top">
-                    <p class="text-muted small fw-semibold text-center mb-2">Demo Accounts (Capstone Defense)</p>
+                    <p class="text-muted small fw-semibold text-center mb-2">Quick Demo Accounts</p>
                     <div class="d-flex flex-wrap gap-2 justify-content-center">
                         <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="fillDemo('seeker@student.local', 'Seeker123!')">
                             <i class="bi bi-person me-1"></i> Job Seeker

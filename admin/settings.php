@@ -68,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="col-lg-6">
                     <div class="card border rounded-4 shadow-sm bg-body p-4 p-md-5">
                         <h5 class="fw-bold mb-3"><i class="bi bi-cpu text-primary me-2"></i>Platform Architecture & Status</h5>
-                        <p class="text-muted small mb-4">Runtime environment specifications for Capstone defense audit.</p>
+                        <p class="text-muted small mb-4">Runtime environment specifications and system audit.</p>
 
                         <ul class="list-group list-group-flush small">
                             <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-2">

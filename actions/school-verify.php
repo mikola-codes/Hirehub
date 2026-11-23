@@ -45,8 +45,8 @@ if ($action === 'request_code') {
         'code'  => $code
     ]);
 
-    // In-app alert showcasing code for local defense presentation
-    flash_set('info', "Verification code sent to {$schoolEmail}! (For Capstone Defense: Your confirmation code is <strong>{$code}</strong>)");
+    // In-app alert showcasing code for local testing and demonstration
+    flash_set('info', "Verification code sent to {$schoolEmail}! (Your confirmation code is <strong>{$code}</strong>)");
     redirect('job-seeker/settings.php#school-badge');
 
 } elseif ($action === 'verify_code') {
