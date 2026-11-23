@@ -62,10 +62,22 @@
   --hh-card-hover-shadow: 0 8px 24px rgba(108, 76, 241, 0.08);
 
   /* Overrides for Bootstrap standard components */
-  --bs-body-bg: var(--hh-page-bg);
+  --bs-body-bg: var(--hh-surface-bg);
   --bs-body-color: var(--hh-text-primary);
   --bs-primary: var(--hh-primary);
   --bs-border-color: var(--hh-border);
+  --bs-card-bg: var(--hh-card-bg);
+  --bs-card-border-color: var(--hh-border);
+  --bs-card-color: var(--hh-text-primary);
+  --bs-tertiary-bg: var(--hh-surface-bg);
+  --bs-secondary-bg: var(--hh-surface-bg);
+  --bs-dropdown-bg: var(--hh-card-bg);
+  --bs-dropdown-border-color: var(--hh-border);
+  --bs-dropdown-link-color: var(--hh-text-primary);
+  --bs-modal-bg: var(--hh-card-bg);
+  --bs-modal-border-color: var(--hh-border);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--hh-border);
 }
 
 [data-bs-theme="dark"] {
@@ -127,8 +139,20 @@
   --hh-card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 
   /* Overrides for Bootstrap standard components */
-  --bs-body-bg: var(--hh-page-bg);
+  --bs-body-bg: var(--hh-surface-bg);
   --bs-body-color: var(--hh-text-primary);
   --bs-primary: var(--hh-primary);
   --bs-border-color: var(--hh-border);
+  --bs-card-bg: var(--hh-card-bg);
+  --bs-card-border-color: var(--hh-border);
+  --bs-card-color: var(--hh-text-primary);
+  --bs-tertiary-bg: var(--hh-surface-bg);
+  --bs-secondary-bg: var(--hh-surface-bg);
+  --bs-dropdown-bg: var(--hh-card-bg);
+  --bs-dropdown-border-color: var(--hh-border);
+  --bs-dropdown-link-color: var(--hh-text-primary);
+  --bs-modal-bg: var(--hh-card-bg);
+  --bs-modal-border-color: var(--hh-border);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--hh-border);
 }

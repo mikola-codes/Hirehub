@@ -3,7 +3,7 @@
 // HireHub - Common HTML Header
 // ========================================================
 if (!isset($pageTitle)) {
-    $pageTitle = 'HireHub — Job Recruitment Portal';
+    $pageTitle = $page_title ?? 'HireHub — Job Recruitment Portal';
 }
 ?>
 <!DOCTYPE html>

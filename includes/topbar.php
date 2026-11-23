@@ -29,8 +29,8 @@ if ($currentUser && $currentUser['role'] === 'employer') {
         <button class="hh-icon-btn d-lg-none" id="hhSidebarToggle" aria-label="Toggle Navigation">
             <i class="bi bi-list fs-5"></i>
         </button>
-        <div>
-            <h1 class="hh-page-title"><?= e($pageTitle ?? 'Dashboard') ?></h1>
+        <div style="min-width: 0;">
+            <h1 class="hh-page-title text-truncate"><?= e($pageTitle ?? 'Dashboard') ?></h1>
         </div>
     </div>
 
@@ -52,8 +52,8 @@ if ($currentUser && $currentUser['role'] === 'employer') {
             <button class="hh-icon-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">
                 <i class="bi bi-bell"></i>
                 <?php if ($topbarUnreadCount > 0): ?>
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">
-                        <?= $topbarUnreadCount ?>
+                    <span class="hh-badge-count">
+                        <?= $topbarUnreadCount > 9 ? '9+' : $topbarUnreadCount ?>
                     </span>
                 <?php endif; ?>
             </button>

@@ -36,7 +36,7 @@ require_once __DIR__ . '/includes/navbar.php';
 
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold">Your Name <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control rounded-3" id="name" name="name" required placeholder="e.g. Maria Santos" value="<?= is_logged_in() ? e(current_user()['full_name']) : '' ?>">
+                        <input type="text" class="form-control rounded-3" id="name" name="name" required placeholder="e.g. Maria Santos" value="<?= is_logged_in() ? e(current_user()['name'] ?? '') : '' ?>">
                     </div>
 
                     <div class="mb-3">

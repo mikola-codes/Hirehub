@@ -4,6 +4,8 @@
 // ========================================================
 $isAuth = is_logged_in();
 $user   = current_user();
+$publicUri = str_replace('\\', '/', $_SERVER['REQUEST_URI'] ?? $_SERVER['PHP_SELF'] ?? '');
+$publicScript = basename($_SERVER['PHP_SELF'] ?? '');
 ?>
 <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top py-3">
     <div class="container">
@@ -21,16 +23,16 @@ $user   = current_user();
         <div class="collapse navbar-collapse" id="navbarPublic">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
                 <li class="nav-item">
-                    <a class="nav-link fw-medium" href="<?= base_url('jobs/index.php') ?>">Find Jobs</a>
+                    <a class="nav-link fw-medium <?= str_contains($publicUri, '/jobs/') ? 'active text-primary fw-semibold' : '' ?>" href="<?= base_url('jobs/index.php') ?>">Find Jobs</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fw-medium" href="<?= base_url('companies/index.php') ?>">Companies</a>
+                    <a class="nav-link fw-medium <?= str_contains($publicUri, '/companies/') ? 'active text-primary fw-semibold' : '' ?>" href="<?= base_url('companies/index.php') ?>">Companies</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fw-medium" href="<?= base_url('about.php') ?>">About Us</a>
+                    <a class="nav-link fw-medium <?= $publicScript === 'about.php' ? 'active text-primary fw-semibold' : '' ?>" href="<?= base_url('about.php') ?>">About Us</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fw-medium" href="<?= base_url('contact.php') ?>">Contact</a>
+                    <a class="nav-link fw-medium <?= $publicScript === 'contact.php' ? 'active text-primary fw-semibold' : '' ?>" href="<?= base_url('contact.php') ?>">Contact</a>
                 </li>
             </ul>
 

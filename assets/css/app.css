@@ -214,6 +214,10 @@ body {
   font-weight: 700;
   margin: 0;
   color: var(--hh-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
 }
 
 .hh-topbar-actions {
@@ -260,11 +264,37 @@ body {
   border: 2px solid var(--hh-card-bg);
 }
 
+.hh-badge-count {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 999px;
+  background-color: var(--hh-danger);
+  color: #FFFFFF;
+  border: 2px solid var(--hh-card-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  z-index: 2;
+}
+
 /* --------------------------------------------------------
    Dashboard Card & Component Styling
    -------------------------------------------------------- */
-.hh-body-container {
-  padding: 2rem;
+.hh-body-container,
+.hh-main-content > .container-fluid,
+.hh-main-content > .container-fluid.p-4 {
+  padding: 2rem !important;
+  width: 100%;
+  max-width: 100%;
 }
 
 .hh-card {
@@ -482,6 +512,7 @@ body {
   }
   .hh-sidebar.show {
     transform: translateX(0);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
   }
   .hh-main-content {
     margin-left: 0;
@@ -489,7 +520,13 @@ body {
   .hh-topbar {
     padding: 0 1rem;
   }
-  .hh-body-container {
-    padding: 1.25rem;
+  .hh-page-title {
+    font-size: 1.1rem;
+    max-width: 180px;
+  }
+  .hh-body-container,
+  .hh-main-content > .container-fluid,
+  .hh-main-content > .container-fluid.p-4 {
+    padding: 1.25rem !important;
   }
 }

@@ -5,7 +5,12 @@
 
 $user = current_user();
 $role = $user['role'] ?? 'seeker';
-$currentScript = basename($_SERVER['PHP_SELF']);
+$currentScript = basename($_SERVER['PHP_SELF'] ?? '');
+$currentUri = str_replace('\\', '/', $_SERVER['REQUEST_URI'] ?? $_SERVER['PHP_SELF'] ?? '');
+
+$userName = !empty($user['name']) ? $user['name'] : (!empty($user['email']) ? explode('@', $user['email'])[0] : 'User');
+$userEmail = $user['email'] ?? '';
+$userInitial = strtoupper(substr($userName, 0, 1));
 ?>
 <aside class="hh-sidebar">
     <!-- Brand / Logo -->
@@ -33,13 +38,13 @@ $currentScript = basename($_SERVER['PHP_SELF']);
                 </a>
             </li>
             <li>
-                <a href="<?= base_url('jobs/index.php') ?>" class="hh-nav-link <?= $currentScript === 'jobs/index.php' ? 'active' : '' ?>">
+                <a href="<?= base_url('jobs/index.php') ?>" class="hh-nav-link <?= str_contains($currentUri, '/jobs/') ? 'active' : '' ?>">
                     <i class="bi bi-search"></i>
                     <span>Find Jobs</span>
                 </a>
             </li>
             <li>
-                <a href="<?= base_url('companies/index.php') ?>" class="hh-nav-link <?= $currentScript === 'companies/index.php' ? 'active' : '' ?>">
+                <a href="<?= base_url('companies/index.php') ?>" class="hh-nav-link <?= str_contains($currentUri, '/companies/') ? 'active' : '' ?>">
                     <i class="bi bi-buildings"></i>
                     <span>Browse Companies</span>
                 </a>
@@ -169,7 +174,7 @@ $currentScript = basename($_SERVER['PHP_SELF']);
             </a>
         </li>
         <li>
-            <a href="<?= base_url('about.php') ?>" class="hh-nav-link">
+            <a href="<?= base_url('about.php') ?>" class="hh-nav-link <?= $currentScript === 'about.php' ? 'active' : '' ?>">
                 <i class="bi bi-question-circle"></i>
                 <span>Help & About</span>
             </a>
@@ -181,11 +186,11 @@ $currentScript = basename($_SERVER['PHP_SELF']);
         <div class="dropdown">
             <a href="#" class="hh-user-card" data-bs-toggle="dropdown" aria-expanded="false">
                 <div class="hh-avatar">
-                    <?= strtoupper(substr($user['name'] ?? 'U', 0, 1)) ?>
+                    <?= e($userInitial) ?>
                 </div>
                 <div class="hh-user-info">
-                    <span class="hh-user-name"><?= e($user['name']) ?></span>
-                    <span class="hh-user-sub"><?= e($user['email']) ?></span>
+                    <span class="hh-user-name"><?= e($userName) ?></span>
+                    <span class="hh-user-sub"><?= e($userEmail) ?></span>
                 </div>
                 <i class="bi bi-three-dots-vertical ms-auto text-muted"></i>
             </a>
