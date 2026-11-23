@@ -1,0 +1,33 @@
+# Ignore uploaded resumes and employer documents (sensitive candidate PII)
+private_uploads/resumes/*
+!private_uploads/resumes/.gitkeep
+!private_uploads/resumes/.htaccess
+!private_uploads/resumes/demo_resume_jake_gyll.pdf
+
+private_uploads/employer-docs/*
+!private_uploads/employer-docs/.gitkeep
+!private_uploads/employer-docs/.htaccess
+
+# Uploaded logos (keep directory structure)
+assets/uploads/logos/*
+!assets/uploads/logos/.gitkeep
+
+# Local cookies and test artifacts
+*cookies.txt
+*.log
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor and IDE configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

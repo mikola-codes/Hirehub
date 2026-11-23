@@ -1,0 +1,495 @@
+/* ========================================================
+   HireHub - Core Application Styles & Component Architecture
+   ======================================================== */
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--hh-surface-bg);
+  color: var(--hh-text-primary);
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------
+   Dashboard Layout Architecture
+   -------------------------------------------------------- */
+.hh-dashboard-wrapper,
+.hh-dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Sidebar (Desktop 260px Fixed) */
+.hh-sidebar {
+  width: 260px;
+  background-color: var(--hh-sidebar-bg);
+  border-right: 1px solid var(--hh-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1020;
+  overflow-y: auto;
+  transition: all 0.25s ease-in-out;
+}
+
+.hh-sidebar-brand {
+  padding: 1.5rem 1.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--hh-text-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.hh-sidebar-brand .brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--hh-primary);
+  color: #FFFFFF;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.hh-nav-group-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--hh-text-muted);
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.hh-sidebar-nav {
+  list-style: none;
+  padding: 0 0.75rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hh-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1rem;
+  color: var(--hh-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.hh-nav-link i {
+  font-size: 1.15rem;
+}
+
+.hh-nav-link:hover {
+  color: var(--hh-primary);
+  background-color: var(--hh-sidebar-active);
+}
+
+.hh-nav-link.active {
+  color: var(--hh-primary);
+  background-color: var(--hh-sidebar-active);
+  font-weight: 600;
+}
+
+.hh-nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  background-color: var(--hh-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.hh-nav-badge {
+  margin-left: auto;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 50rem;
+  background-color: var(--hh-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* User Profile Dock at bottom of Sidebar */
+.hh-sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--hh-border);
+}
+
+.hh-user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s ease;
+}
+
+.hh-user-card:hover {
+  background-color: var(--hh-sidebar-active);
+}
+
+.hh-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--hh-primary-subtle);
+  color: var(--hh-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.hh-user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hh-user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hh-user-sub {
+  font-size: 0.75rem;
+  color: var(--hh-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------
+   Main Content Area
+   -------------------------------------------------------- */
+.hh-main-content {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top Navigation Bar */
+.hh-topbar {
+  height: 72px;
+  background-color: var(--hh-card-bg);
+  border-bottom: 1px solid var(--hh-border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+}
+
+.hh-page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--hh-text-primary);
+}
+
+.hh-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hh-btn-pill {
+  border-radius: 50rem;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hh-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--hh-border);
+  color: var(--hh-text-primary);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.hh-icon-btn:hover {
+  background-color: var(--hh-surface-bg);
+  color: var(--hh-primary);
+}
+
+.hh-dot-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--hh-primary);
+  border: 2px solid var(--hh-card-bg);
+}
+
+/* --------------------------------------------------------
+   Dashboard Card & Component Styling
+   -------------------------------------------------------- */
+.hh-body-container {
+  padding: 2rem;
+}
+
+.hh-card {
+  background-color: var(--hh-card-bg);
+  border: 1px solid var(--hh-border);
+  border-radius: 14px;
+  box-shadow: var(--hh-card-shadow);
+  padding: 1.5rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.hh-card:hover {
+  box-shadow: var(--hh-card-hover-shadow);
+}
+
+.hh-metric-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hh-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.hh-metric-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--hh-text-primary);
+  line-height: 1;
+}
+
+/* --------------------------------------------------------
+   Status Badges (JobHunty Rounded Outlines)
+   -------------------------------------------------------- */
+.hh-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 50rem;
+  border-width: 1px;
+  border-style: solid;
+  line-height: 1;
+}
+
+.hh-badge-submitted {
+  background-color: var(--badge-submitted-bg);
+  color: var(--badge-submitted-text);
+  border-color: var(--badge-submitted-border);
+}
+
+.hh-badge-under-review {
+  background-color: var(--badge-review-bg);
+  color: var(--badge-review-text);
+  border-color: var(--badge-review-border);
+}
+
+.hh-badge-shortlisted {
+  background-color: var(--badge-shortlist-bg);
+  color: var(--badge-shortlist-text);
+  border-color: var(--badge-shortlist-border);
+}
+
+.hh-badge-interview {
+  background-color: var(--badge-interview-bg);
+  color: var(--badge-interview-text);
+  border-color: var(--badge-interview-border);
+}
+
+.hh-badge-hired {
+  background-color: var(--badge-hired-bg);
+  color: var(--badge-hired-text);
+  border-color: var(--badge-hired-border);
+}
+
+.hh-badge-rejected {
+  background-color: var(--badge-rejected-bg);
+  color: var(--badge-rejected-text);
+  border-color: var(--badge-rejected-border);
+}
+
+.hh-badge-withdrawn,
+.hh-badge-draft,
+.hh-badge-closed {
+  background-color: var(--badge-withdrawn-bg);
+  color: var(--badge-withdrawn-text);
+  border-color: var(--badge-withdrawn-border);
+}
+
+.hh-badge-approved {
+  background-color: var(--badge-hired-bg);
+  color: var(--badge-hired-text);
+  border-color: var(--badge-hired-border);
+}
+
+.hh-badge-pending {
+  background-color: var(--badge-review-bg);
+  color: var(--badge-review-text);
+  border-color: var(--badge-review-border);
+}
+
+.hh-badge-expired {
+  background-color: var(--badge-rejected-bg);
+  color: var(--badge-rejected-text);
+  border-color: var(--badge-rejected-border);
+}
+
+/* --------------------------------------------------------
+   Job / Activity List Rows (JobHunty Style)
+   -------------------------------------------------------- */
+.hh-activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--hh-border);
+  border-radius: 12px;
+  background-color: var(--hh-card-bg);
+  margin-bottom: 0.85rem;
+  transition: all 0.15s ease;
+}
+
+.hh-activity-item:hover {
+  border-color: var(--hh-primary);
+  box-shadow: var(--hh-card-shadow);
+}
+
+.hh-company-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: var(--hh-surface-bg);
+  border: 1px solid var(--hh-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--hh-primary);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------
+   Empty State Component
+   -------------------------------------------------------- */
+.hh-empty-state {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border: 1px dashed var(--hh-border);
+  border-radius: 14px;
+  background-color: var(--hh-card-bg);
+}
+
+.hh-empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--hh-primary-subtle);
+  color: var(--hh-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+/* --------------------------------------------------------
+   Buttons & Form Controls
+   -------------------------------------------------------- */
+.btn-primary {
+  background-color: var(--hh-primary);
+  border-color: var(--hh-primary);
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--hh-primary-hover);
+  border-color: var(--hh-primary-hover);
+}
+
+.btn-outline-primary {
+  color: var(--hh-primary);
+  border-color: var(--hh-primary);
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--hh-primary);
+  border-color: var(--hh-primary);
+  color: #FFFFFF;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--hh-border);
+  border-radius: 8px;
+  padding: 0.65rem 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--hh-primary);
+  box-shadow: 0 0 0 0.2rem rgba(108, 76, 241, 0.15);
+}
+
+/* --------------------------------------------------------
+   Responsive Breakpoints (<992px)
+   -------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .hh-sidebar {
+    transform: translateX(-100%);
+  }
+  .hh-sidebar.show {
+    transform: translateX(0);
+  }
+  .hh-main-content {
+    margin-left: 0;
+  }
+  .hh-topbar {
+    padding: 0 1rem;
+  }
+  .hh-body-container {
+    padding: 1.25rem;
+  }
+}

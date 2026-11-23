@@ -1,0 +1,134 @@
+/* ========================================================
+   HireHub - Theme Variables & Design Tokens (JobHunty Style)
+   ======================================================== */
+
+:root,
+[data-bs-theme="light"] {
+  /* Surfaces & Canvas */
+  --hh-page-bg: #FFFFFF;
+  --hh-surface-bg: #F5F6FA;
+  --hh-card-bg: #FFFFFF;
+  --hh-sidebar-bg: #F3F0FF;
+  --hh-sidebar-active: #E7E2FD;
+  --hh-border: #E5E7EF;
+
+  /* Typography */
+  --hh-text-primary: #1B1F3B;
+  --hh-text-muted: #6B7090;
+
+  /* Brand Accents */
+  --hh-primary: #6C4CF1;
+  --hh-primary-hover: #5A38E6;
+  --hh-primary-subtle: #F0EDFE;
+  --hh-secondary: #3B82F6;
+  
+  /* Status Colors */
+  --hh-success: #10B981;
+  --hh-warning: #F59E0B;
+  --hh-danger: #EF4444;
+  --hh-info: #06B6D4;
+
+  /* Status Badges (Light Mode) */
+  --badge-submitted-bg: #EBF5FF;
+  --badge-submitted-text: #1E40AF;
+  --badge-submitted-border: #BFDBFE;
+
+  --badge-review-bg: #FEF3C7;
+  --badge-review-text: #92400E;
+  --badge-review-border: #FDE68A;
+
+  --badge-shortlist-bg: #F3E8FF;
+  --badge-shortlist-text: #6B21A8;
+  --badge-shortlist-border: #E9D5FF;
+
+  --badge-interview-bg: #CCFBF1;
+  --badge-interview-text: #115E59;
+  --badge-interview-border: #99F6E4;
+
+  --badge-hired-bg: #DCFCE7;
+  --badge-hired-text: #166534;
+  --badge-hired-border: #BBF7D0;
+
+  --badge-rejected-bg: #FEE2E2;
+  --badge-rejected-text: #991B1B;
+  --badge-rejected-border: #FECACA;
+
+  --badge-withdrawn-bg: #F3F4F6;
+  --badge-withdrawn-text: #374151;
+  --badge-withdrawn-border: #E5E7EB;
+
+  /* Shadows */
+  --hh-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --hh-card-hover-shadow: 0 8px 24px rgba(108, 76, 241, 0.08);
+
+  /* Overrides for Bootstrap standard components */
+  --bs-body-bg: var(--hh-page-bg);
+  --bs-body-color: var(--hh-text-primary);
+  --bs-primary: var(--hh-primary);
+  --bs-border-color: var(--hh-border);
+}
+
+[data-bs-theme="dark"] {
+  /* Surfaces & Canvas */
+  --hh-page-bg: #0F1226;
+  --hh-surface-bg: #171A33;
+  --hh-card-bg: #1B1E3A;
+  --hh-sidebar-bg: #171A33;
+  --hh-sidebar-active: #282C54;
+  --hh-border: #2A2E4F;
+
+  /* Typography */
+  --hh-text-primary: #E8EAF6;
+  --hh-text-muted: #9AA0C3;
+
+  /* Brand Accents */
+  --hh-primary: #8B73FF;
+  --hh-primary-hover: #A08EFF;
+  --hh-primary-subtle: #242250;
+  --hh-secondary: #60A5FA;
+
+  /* Status Colors */
+  --hh-success: #34D399;
+  --hh-warning: #FBBF24;
+  --hh-danger: #F87171;
+  --hh-info: #22D3EE;
+
+  /* Status Badges (Dark Mode) */
+  --badge-submitted-bg: #172554;
+  --badge-submitted-text: #93C5FD;
+  --badge-submitted-border: #1D4ED8;
+
+  --badge-review-bg: #451A03;
+  --badge-review-text: #FCD34D;
+  --badge-review-border: #B45309;
+
+  --badge-shortlist-bg: #3B0764;
+  --badge-shortlist-text: #D8B4FE;
+  --badge-shortlist-border: #7E22CE;
+
+  --badge-interview-bg: #042F2E;
+  --badge-interview-text: #5EEAD4;
+  --badge-interview-border: #0F766E;
+
+  --badge-hired-bg: #052E16;
+  --badge-hired-text: #86EFAC;
+  --badge-hired-border: #15803D;
+
+  --badge-rejected-bg: #450A0A;
+  --badge-rejected-text: #FCA5A5;
+  --badge-rejected-border: #991B1B;
+
+  --badge-withdrawn-bg: #1F2937;
+  --badge-withdrawn-text: #D1D5DB;
+  --badge-withdrawn-border: #374151;
+
+  /* Shadows (Dark mode relies on borders) */
+  --hh-card-shadow: none;
+  --hh-card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  /* Overrides for Bootstrap standard components */
+  --bs-body-bg: var(--hh-page-bg);
+  --bs-body-color: var(--hh-text-primary);
+  --bs-primary: var(--hh-primary);
+  --bs-border-color: var(--hh-border);
+}
