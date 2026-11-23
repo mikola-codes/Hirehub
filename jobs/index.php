@@ -231,44 +231,48 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <div class="d-flex flex-column gap-3">
                     <?php foreach ($jobs as $job): ?>
                         <div class="card border rounded-4 p-4 shadow-sm bg-body hover-elevate transition-all">
-                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start gap-3">
-                                <div class="d-flex align-items-start gap-3">
-                                    <div class="hh-company-logo mt-1">
-                                        <?= strtoupper(substr($job['company_name'], 0, 2)) ?>
-                                    </div>
-                                    <div>
-                                        <h5 class="fw-bold mb-1">
-                                            <a href="<?= base_url('jobs/details.php?id=' . e($job['id'])) ?>" class="text-decoration-none text-body">
-                                                <?= e($job['title']) ?>
-                                            </a>
-                                        </h5>
-                                        <div class="text-muted small mb-2">
-                                            <a href="<?= base_url('companies/profile.php?id=' . e($job['employer_id'])) ?>" class="text-muted text-decoration-none fw-medium">
-                                                <?= e($job['company_name']) ?>
-                                            </a>
-                                            • <i class="bi bi-geo-alt"></i> <?= e($job['location_address'] ?: ucfirst($job['location_type'])) ?>
+                            <div class="row align-items-center g-3">
+                                <div class="col-12 col-md-8 col-xl-9">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="hh-company-logo mt-1 flex-shrink-0">
+                                            <?= strtoupper(substr($job['company_name'], 0, 2)) ?>
                                         </div>
+                                        <div class="flex-grow-1" style="min-width: 0;">
+                                            <h5 class="fw-bold mb-1">
+                                                <a href="<?= base_url('jobs/details.php?id=' . e($job['id'])) ?>" class="text-decoration-none text-body">
+                                                    <?= e($job['title']) ?>
+                                                </a>
+                                            </h5>
+                                            <div class="text-muted small mb-2 text-truncate">
+                                                <a href="<?= base_url('companies/profile.php?id=' . e($job['employer_id'])) ?>" class="text-muted text-decoration-none fw-medium">
+                                                    <?= e($job['company_name']) ?>
+                                                </a>
+                                                • <i class="bi bi-geo-alt"></i> <?= e($job['location_address'] ?: ucfirst($job['location_type'])) ?>
+                                            </div>
 
-                                        <div class="d-flex flex-wrap gap-2 mb-3">
-                                            <span class="badge bg-primary-subtle text-primary rounded-pill small"><?= e(ucfirst(str_replace('_', ' ', $job['job_type']))) ?></span>
-                                            <span class="badge bg-secondary-subtle text-secondary rounded-pill small"><?= e(ucfirst($job['location_type'])) ?></span>
-                                            <span class="badge bg-body-secondary text-body rounded-pill small border"><?= e(ucfirst($job['experience_level'])) ?></span>
+                                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                                <span class="badge bg-primary-subtle text-primary rounded-pill small"><?= e(ucfirst(str_replace('_', ' ', $job['job_type']))) ?></span>
+                                                <span class="badge bg-secondary-subtle text-secondary rounded-pill small"><?= e(ucfirst($job['location_type'])) ?></span>
+                                                <span class="badge bg-body-secondary text-body rounded-pill small border"><?= e(ucfirst($job['experience_level'])) ?></span>
+                                            </div>
+
+                                            <p class="text-muted small mb-0 line-clamp-2">
+                                                <?= e(substr(strip_tags($job['description']), 0, 160)) ?>...
+                                            </p>
                                         </div>
-
-                                        <p class="text-muted small mb-0 line-clamp-2">
-                                            <?= e(substr(strip_tags($job['description']), 0, 160)) ?>...
-                                        </p>
                                     </div>
                                 </div>
 
-                                <div class="text-sm-end w-100 w-sm-auto d-flex flex-sm-column justify-content-between align-items-end gap-2 flex-shrink-0">
-                                    <div>
-                                        <div class="fw-bold text-primary fs-5"><?= format_currency($job['salary_min']) ?></div>
-                                        <small class="text-muted d-block" style="font-size: 0.75rem;">Deadline: <?= format_date($job['deadline']) ?></small>
+                                <div class="col-12 col-md-4 col-xl-3 text-md-end">
+                                    <div class="d-flex flex-row flex-md-column justify-content-between align-items-center align-items-md-end gap-2">
+                                        <div class="text-start text-md-end">
+                                            <div class="fw-bold text-primary fs-5"><?= format_currency($job['salary_min']) ?></div>
+                                            <small class="text-muted d-block" style="font-size: 0.75rem;">Deadline: <?= format_date($job['deadline']) ?></small>
+                                        </div>
+                                        <a href="<?= base_url('jobs/details.php?id=' . e($job['id'])) ?>" class="btn btn-sm btn-primary rounded-pill px-4 text-nowrap">
+                                            View Details
+                                        </a>
                                     </div>
-                                    <a href="<?= base_url('jobs/details.php?id=' . e($job['id'])) ?>" class="btn btn-sm btn-primary rounded-pill px-4">
-                                        View Details
-                                    </a>
                                 </div>
                             </div>
                         </div>

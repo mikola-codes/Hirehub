@@ -81,12 +81,12 @@ require_once __DIR__ . '/../includes/navbar.php';
         <div class="col-lg-8">
             <div class="card border rounded-4 p-4 shadow-sm bg-body mb-4">
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start gap-3 mb-4">
-                    <div class="d-flex align-items-start gap-3">
-                        <div class="hh-company-logo mt-1" style="width: 56px; height: 56px; font-size: 1.4rem;">
+                    <div class="d-flex align-items-start gap-3 flex-grow-1" style="min-width: 0;">
+                        <div class="hh-company-logo mt-1 flex-shrink-0" style="width: 56px; height: 56px; font-size: 1.4rem;">
                             <?= strtoupper(substr($job['company_name'], 0, 2)) ?>
                         </div>
-                        <div>
-                            <h3 class="fw-bold mb-1"><?= e($job['title']) ?></h3>
+                        <div class="flex-grow-1" style="min-width: 0;">
+                            <h3 class="fw-bold mb-1 text-break"><?= e($job['title']) ?></h3>
                             <div class="text-muted small">
                                 <a href="<?= base_url('companies/profile.php?id=' . e($job['employer_profile_id'])) ?>" class="text-muted text-decoration-none fw-semibold">
                                     <?= e($job['company_name']) ?>

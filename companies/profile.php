@@ -90,8 +90,8 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <div class="d-flex flex-column gap-3">
                         <?php foreach ($activeJobs as $jb): ?>
                             <div class="p-3 border rounded-3 bg-body d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 hover-elevate">
-                                <div>
-                                    <h6 class="fw-bold mb-1">
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <h6 class="fw-bold mb-1 text-break">
                                         <a href="<?= base_url('jobs/details.php?id=' . e($jb['id'])) ?>" class="text-decoration-none text-body">
                                             <?= e($jb['title']) ?>
                                         </a>
@@ -101,7 +101,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                                     </div>
                                     <span class="fw-bold text-primary small"><?= format_currency($jb['salary_min']) ?></span>
                                 </div>
-                                <a href="<?= base_url('jobs/details.php?id=' . e($jb['id'])) ?>" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                <a href="<?= base_url('jobs/details.php?id=' . e($jb['id'])) ?>" class="btn btn-sm btn-outline-primary rounded-pill px-4 text-nowrap">
                                     View Job
                                 </a>
                             </div>
