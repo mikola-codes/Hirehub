@@ -25,8 +25,8 @@ if ($currentUser && $currentUser['role'] === 'employer') {
 ?>
 <header class="hh-topbar">
     <div class="d-flex align-items-center gap-3">
-        <!-- Mobile Sidebar Toggle -->
-        <button class="hh-icon-btn d-lg-none" id="hhSidebarToggle" aria-label="Toggle Navigation">
+        <!-- Sidebar Toggle (Desktop & Mobile) -->
+        <button class="hh-icon-btn" id="hhSidebarToggle" aria-label="Toggle Navigation" title="Toggle Sidebar">
             <i class="bi bi-list fs-5"></i>
         </button>
         <div style="min-width: 0;">

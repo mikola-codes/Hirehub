@@ -62,12 +62,18 @@
       });
     });
 
-    // Mobile Sidebar Drawer Toggle
+    // Sidebar Drawer / Collapse Toggle (Desktop & Mobile)
     const sidebarToggle = document.getElementById('hhSidebarToggle');
     const sidebar = document.querySelector('.hh-sidebar');
+    const mainContent = document.querySelector('.hh-main-content');
     if (sidebarToggle && sidebar) {
       sidebarToggle.addEventListener('click', function() {
-        sidebar.classList.toggle('show');
+        if (window.innerWidth < 992) {
+          sidebar.classList.toggle('show');
+        } else {
+          sidebar.classList.toggle('collapsed');
+          if (mainContent) mainContent.classList.toggle('expanded');
+        }
       });
 
       // Close sidebar when clicking outside on mobile

@@ -193,6 +193,16 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  transition: margin-left 0.25s ease-in-out;
+}
+
+@media (min-width: 992px) {
+  .hh-sidebar.collapsed {
+    transform: translateX(-100%);
+  }
+  .hh-main-content.expanded {
+    margin-left: 0;
+  }
 }
 
 /* Top Navigation Bar */

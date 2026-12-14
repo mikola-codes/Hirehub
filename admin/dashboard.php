@@ -60,47 +60,59 @@ require_once __DIR__ . '/../includes/header.php';
 
             <!-- Global Platform Metric Cards -->
             <div class="row g-3 mb-4">
-                <div class="col-sm-6 col-lg-4 col-xl-2">
-                    <div class="card hh-card p-3">
-                        <small class="text-muted fw-semibold">Total Users</small>
-                        <span class="hh-metric-value fs-3 my-2"><?= $totalUsers ?></span>
-                        <small class="text-muted">Registered</small>
-                    </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a href="<?= base_url('admin/users.php') ?>" class="text-decoration-none d-block h-100">
+                        <div class="card hh-card p-3 hover-elevate">
+                            <small class="text-muted fw-semibold">Total Users</small>
+                            <span class="hh-metric-value fs-3 my-2"><?= $totalUsers ?></span>
+                            <small class="text-muted">Registered</small>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-2">
-                    <div class="card hh-card p-3">
-                        <small class="text-muted fw-semibold">Job Seekers</small>
-                        <span class="hh-metric-value fs-3 my-2"><?= $totalSeekers ?></span>
-                        <small class="text-muted">Candidates</small>
-                    </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a href="<?= base_url('admin/users.php?role=seeker') ?>" class="text-decoration-none d-block h-100">
+                        <div class="card hh-card p-3 hover-elevate">
+                            <small class="text-muted fw-semibold">Job Seekers</small>
+                            <span class="hh-metric-value fs-3 my-2"><?= $totalSeekers ?></span>
+                            <small class="text-muted">Candidates</small>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-2">
-                    <div class="card hh-card p-3">
-                        <small class="text-muted fw-semibold">Employers</small>
-                        <span class="hh-metric-value fs-3 my-2"><?= $totalEmployers ?></span>
-                        <small class="text-muted">Companies</small>
-                    </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a href="<?= base_url('admin/users.php?role=employer') ?>" class="text-decoration-none d-block h-100">
+                        <div class="card hh-card p-3 hover-elevate">
+                            <small class="text-muted fw-semibold">Employers</small>
+                            <span class="hh-metric-value fs-3 my-2"><?= $totalEmployers ?></span>
+                            <small class="text-muted">Companies</small>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-2">
-                    <div class="card hh-card p-3 border-warning">
-                        <small class="text-warning fw-semibold">Pending Verif.</small>
-                        <span class="hh-metric-value fs-3 my-2 text-warning"><?= $pendingEmployers ?></span>
-                        <small class="text-muted">Companies</small>
-                    </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a href="<?= base_url('admin/employers.php') ?>" class="text-decoration-none d-block h-100">
+                        <div class="card hh-card p-3 border-warning hover-elevate">
+                            <small class="text-warning fw-semibold">Pending Verifications</small>
+                            <span class="hh-metric-value fs-3 my-2 text-warning"><?= $pendingEmployers ?></span>
+                            <small class="text-muted">Companies</small>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-2">
-                    <div class="card hh-card p-3 border-primary">
-                        <small class="text-primary fw-semibold">Job Approvals</small>
-                        <span class="hh-metric-value fs-3 my-2 text-primary"><?= $pendingJobs ?></span>
-                        <small class="text-muted">Awaiting review</small>
-                    </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a href="<?= base_url('admin/job-approvals.php') ?>" class="text-decoration-none d-block h-100">
+                        <div class="card hh-card p-3 border-primary hover-elevate">
+                            <small class="text-primary fw-semibold">Job Approvals</small>
+                            <span class="hh-metric-value fs-3 my-2 text-primary"><?= $pendingJobs ?></span>
+                            <small class="text-muted">Awaiting review</small>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-2">
-                    <div class="card hh-card p-3">
-                        <small class="text-muted fw-semibold">Active Jobs</small>
-                        <span class="hh-metric-value fs-3 my-2"><?= $activeJobs ?></span>
-                        <small class="text-muted">Live listings</small>
-                    </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a href="<?= base_url('jobs/index.php') ?>" class="text-decoration-none d-block h-100">
+                        <div class="card hh-card p-3 hover-elevate">
+                            <small class="text-muted fw-semibold">Active Jobs</small>
+                            <span class="hh-metric-value fs-3 my-2"><?= $activeJobs ?></span>
+                            <small class="text-muted">Live listings</small>
+                        </div>
+                    </a>
                 </div>
             </div>
 
