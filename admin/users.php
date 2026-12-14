@@ -74,6 +74,9 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="fw-bold mb-1">User Directory</h2>
                     <p class="text-muted mb-0">Manage all registered candidates, verified employers, and platform administrators.</p>
                 </div>
+                <a href="<?= base_url('actions/export-users.php') ?>" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-download me-1"></i> Export CSV
+                </a>
             </div>
 
             <!-- Role Pills -->

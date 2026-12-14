@@ -77,5 +77,18 @@
         }
       });
     }
+
+    // Global Form Submit Loading Spinner (prevents double-clicks)
+    document.querySelectorAll('form[method="POST"], form[method="post"]').forEach(form => {
+      form.addEventListener('submit', function() {
+        const btn = form.querySelector('button[type="submit"]:not([data-no-spinner])');
+        if (btn && !btn.disabled) {
+          btn.disabled = true;
+          const originalText = btn.innerHTML;
+          btn.dataset.originalText = originalText;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Processing...';
+        }
+      });
+    });
   });
 })();

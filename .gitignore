@@ -12,6 +12,9 @@ private_uploads/employer-docs/*
 assets/uploads/logos/*
 !assets/uploads/logos/.gitkeep
 
+# Local environment config (Windows XAMPP vs Ubuntu)
+config/local.php
+
 # Local cookies and test artifacts
 *cookies.txt
 *.log

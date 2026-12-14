@@ -101,8 +101,8 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="text-muted mb-0">Review candidate submissions, schedule interviews, and manage application stages.</p>
                 </div>
 
-                <!-- Job Filter Dropdown -->
-                <div class="d-flex align-items-center gap-2">
+                <!-- Job Filter Dropdown & Export -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
                     <form method="GET" action="<?= base_url('employer/applicants.php') ?>" class="d-flex gap-2">
                         <?php if ($statusFilter !== 'all'): ?>
                             <input type="hidden" name="status" value="<?= e($statusFilter) ?>">
@@ -116,6 +116,9 @@ require_once __DIR__ . '/../includes/header.php';
                             <?php endforeach; ?>
                         </select>
                     </form>
+                    <a href="<?= base_url('actions/export-applicants.php') ?>" class="btn btn-outline-primary rounded-pill px-3 fw-semibold text-nowrap">
+                        <i class="bi bi-download me-1"></i> Export CSV
+                    </a>
                 </div>
             </div>
 
