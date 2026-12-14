@@ -136,11 +136,11 @@ try {
                 <div class="col-6 col-md-4 col-lg-3">
                     <a href="<?= base_url('jobs/index.php?category=' . e($cat['id'])) ?>" class="card h-100 border rounded-3 p-3 text-decoration-none text-body bg-body hover-elevate">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="p-2 rounded-2 bg-primary-subtle text-primary fs-4">
+                            <div class="p-2 rounded-2 bg-primary-subtle text-primary fs-4 flex-shrink-0">
                                 <i class="bi <?= e($cat['icon_class']) ?>"></i>
                             </div>
-                            <div>
-                                <h6 class="fw-bold mb-0 text-truncate"><?= e($cat['name']) ?></h6>
+                            <div class="flex-grow-1" style="min-width: 0;">
+                                <h6 class="fw-bold mb-0 text-truncate" title="<?= e($cat['name']) ?>"><?= e($cat['name']) ?></h6>
                                 <small class="text-muted">Explore &rarr;</small>
                             </div>
                         </div>
