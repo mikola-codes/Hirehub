@@ -185,8 +185,16 @@ $userInitial = strtoupper(substr($userName, 0, 1));
     <div class="hh-sidebar-footer">
         <div class="dropdown">
             <a href="#" class="hh-user-card" data-bs-toggle="dropdown" aria-expanded="false">
-                <div class="hh-avatar">
-                    <?= e($userInitial) ?>
+                <div class="hh-avatar overflow-hidden">
+                    <?php
+                    $sbAvatarMatches = ($role === 'seeker' && !empty($user['id'])) ? (glob(__DIR__ . '/../assets/uploads/avatars/seeker_' . (int)$user['id'] . '.*') ?: []) : [];
+                    if (!empty($sbAvatarMatches)):
+                        $sbAvatarUrl = base_url('assets/uploads/avatars/' . basename($sbAvatarMatches[0])) . '?v=' . filemtime($sbAvatarMatches[0]);
+                    ?>
+                        <img src="<?= e($sbAvatarUrl) ?>" alt="Avatar" class="w-100 h-100 object-fit-cover rounded-circle">
+                    <?php else: ?>
+                        <?= e($userInitial) ?>
+                    <?php endif; ?>
                 </div>
                 <div class="hh-user-info">
                     <span class="hh-user-name"><?= e($userName) ?></span>

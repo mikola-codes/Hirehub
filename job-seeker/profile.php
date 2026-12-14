@@ -54,8 +54,16 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="card hh-card p-4 mb-4">
                 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="hh-avatar" style="width: 64px; height: 64px; font-size: 1.75rem;">
-                            <?= strtoupper(substr($seeker['first_name'] ?? 'U', 0, 1)) ?>
+                        <div class="hh-avatar overflow-hidden" style="width: 64px; height: 64px; font-size: 1.75rem;">
+                            <?php
+                            $avatarMatches = glob(__DIR__ . '/../assets/uploads/avatars/seeker_' . (int)$user['id'] . '.*') ?: [];
+                            if (!empty($avatarMatches)):
+                                $avatarUrl = base_url('assets/uploads/avatars/' . basename($avatarMatches[0])) . '?v=' . filemtime($avatarMatches[0]);
+                            ?>
+                                <img src="<?= e($avatarUrl) ?>" alt="Profile Photo" class="w-100 h-100 object-fit-cover rounded-circle">
+                            <?php else: ?>
+                                <?= strtoupper(substr($seeker['first_name'] ?? 'U', 0, 1)) ?>
+                            <?php endif; ?>
                         </div>
                         <div>
                             <div class="d-flex align-items-center gap-2">
@@ -84,8 +92,13 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="col-lg-7">
                     <div class="card hh-card p-4">
                         <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary me-2"></i>Personal Information</h5>
-                        <form action="<?= base_url('actions/profile-seeker-update.php') ?>" method="POST">
+                        <form action="<?= base_url('actions/profile-seeker-update.php') ?>" method="POST" enctype="multipart/form-data">
                             <?= csrf_field() ?>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Profile Photo (Optional, PNG/JPG/WEBP, max 2MB)</label>
+                                <input type="file" name="profile_photo" class="form-control form-control-sm" accept="image/png,image/jpeg,image/webp">
+                            </div>
 
                             <div class="row g-3 mb-3">
                                 <div class="col-sm-6">

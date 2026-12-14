@@ -32,6 +32,23 @@ if (empty($firstName) || empty($lastName)) {
     redirect('job-seeker/profile.php');
 }
 
+// Handle optional profile photo upload
+if (!empty($_FILES['profile_photo']['name']) && $_FILES['profile_photo']['error'] === UPLOAD_ERR_OK) {
+    $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'];
+    $mime = mime_content_type($_FILES['profile_photo']['tmp_name']);
+    if (isset($allowed[$mime]) && $_FILES['profile_photo']['size'] <= 2 * 1024 * 1024) {
+        $avatarDir = __DIR__ . '/../assets/uploads/avatars/';
+        if (!is_dir($avatarDir)) {
+            mkdir($avatarDir, 0775, true);
+        }
+        foreach (glob($avatarDir . 'seeker_' . (int)$user['id'] . '.*') ?: [] as $oldFile) {
+            @unlink($oldFile);
+        }
+        $filename = 'seeker_' . (int)$user['id'] . '.' . $allowed[$mime];
+        move_uploaded_file($_FILES['profile_photo']['tmp_name'], $avatarDir . $filename);
+    }
+}
+
 if (!in_array($gender, ['male', 'female', 'prefer_not_to_say', 'other', ''], true)) {
     $gender = null;
 }
