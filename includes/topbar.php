@@ -28,15 +28,15 @@ if ($currentUser && $currentUser['role'] === 'employer') {
         <h1 class="hh-page-title text-truncate"><?= e($pageTitle ?? 'Dashboard') ?></h1>
     </div>
 
-    <div class="hh-topbar-actions">
+    <div class="hh-topbar-actions flex-shrink-0">
         <!-- Date Badge -->
-        <div class="d-none d-md-flex align-items-center gap-2 px-3 py-1 border rounded-pill text-muted small bg-body">
+        <div class="d-none d-md-flex align-items-center gap-2 px-3 py-1 border rounded-pill text-muted small bg-body text-nowrap">
             <i class="bi bi-calendar3 text-primary"></i>
             <span><?= date('M d, Y') ?></span>
         </div>
 
         <!-- Back to Homepage -->
-        <a href="<?= base_url() ?>" class="btn btn-outline-secondary hh-btn-pill d-none d-sm-inline-flex align-items-center gap-2">
+        <a href="<?= base_url() ?>" class="btn btn-outline-secondary hh-btn-pill d-none d-sm-inline-flex align-items-center gap-2 text-nowrap">
             <i class="bi bi-arrow-left"></i>
             <span>Back to homepage</span>
         </a>

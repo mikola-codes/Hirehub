@@ -97,9 +97,20 @@ require_once __DIR__ . '/../includes/header.php';
                                         </div>
 
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold">Bootstrap Icon Class</label>
-                                            <input type="text" class="form-control rounded-3" name="icon" value="<?= e($cat['icon_class']) ?>" placeholder="e.g. bi-code-slash, bi-graph-up">
-                                            <div class="form-text">Reference: <a href="https://icons.getbootstrap.com" target="_blank">Bootstrap Icons</a></div>
+                                            <label class="form-label fw-semibold">Category Icon</label>
+                                            <div class="input-group mb-2">
+                                                <span class="input-group-text bg-body-tertiary"><i class="bi <?= e($cat['icon_class'] ?: 'bi-briefcase') ?> text-primary fs-5 hh-icon-preview"></i></span>
+                                                <input type="text" class="form-control hh-icon-input" name="icon" value="<?= e($cat['icon_class'] ?: 'bi-briefcase') ?>" placeholder="e.g. bi-code-slash">
+                                            </div>
+                                            <div class="d-flex flex-wrap gap-1 p-2 border rounded-3 bg-body-tertiary">
+                                                <?php
+                                                $presetIcons = ['bi-code-slash', 'bi-palette', 'bi-briefcase', 'bi-megaphone', 'bi-book', 'bi-gear', 'bi-heart-pulse', 'bi-headset', 'bi-graph-up', 'bi-laptop', 'bi-building', 'bi-shield-check', 'bi-cash-stack', 'bi-truck', 'bi-camera', 'bi-tools'];
+                                                foreach ($presetIcons as $pIcon): ?>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary hh-pick-icon <?= ($cat['icon_class'] === $pIcon) ? 'active' : '' ?>" data-icon="<?= $pIcon ?>" title="<?= $pIcon ?>">
+                                                        <i class="bi <?= $pIcon ?>"></i>
+                                                    </button>
+                                                <?php endforeach; ?>
+                                            </div>
                                         </div>
 
                                         <div class="form-check">
@@ -163,3 +174,17 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<script>
+document.querySelectorAll('.hh-pick-icon').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const icon = this.dataset.icon;
+        const container = this.closest('.mb-3');
+        const input = container.querySelector('.hh-icon-input');
+        const preview = container.querySelector('.hh-icon-preview');
+        if (input) input.value = icon;
+        if (preview) preview.className = 'bi ' + icon + ' text-primary fs-5 hh-icon-preview';
+        container.querySelectorAll('.hh-pick-icon').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+</script>

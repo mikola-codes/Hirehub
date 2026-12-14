@@ -197,6 +197,19 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             <ul class="dropdown-menu dropdown-menu-end shadow-sm border p-2">
                 <li><span class="dropdown-item-text text-muted small text-uppercase fw-bold"><?= e(ucfirst($role)) ?></span></li>
                 <li><hr class="dropdown-divider"></li>
+                <?php if ($role !== 'admin'): ?>
+                <li>
+                    <a class="dropdown-item rounded-2" href="<?= base_url($role === 'employer' ? 'employer/profile.php' : 'job-seeker/profile.php') ?>">
+                        <i class="bi bi-person me-2 text-primary"></i> My Profile
+                    </a>
+                </li>
+                <?php endif; ?>
+                <li>
+                    <a class="dropdown-item rounded-2" href="<?= base_url($role === 'admin' ? 'admin/settings.php' : ($role === 'employer' ? 'employer/settings.php' : 'job-seeker/settings.php')) ?>">
+                        <i class="bi bi-gear me-2 text-secondary"></i> Account Settings
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
                 <li>
                     <a class="dropdown-item rounded-2" href="<?= base_url('auth/logout.php') ?>">
                         <i class="bi bi-box-arrow-right text-danger me-2"></i> Log out
