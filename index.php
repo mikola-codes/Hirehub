@@ -37,83 +37,45 @@ try {
 <!-- Hero Section -->
 <section class="py-5 bg-body border-bottom">
     <div class="container py-4">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 text-center">
                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold mb-3">
                     <i class="bi bi-mortarboard me-1"></i> Bridging School Community & Industry
                 </span>
                 <h1 class="display-4 fw-bold lh-sm mb-3">
                     Discover Opportunities. <br><span class="text-primary">Launch Your Career.</span>
                 </h1>
-                <p class="lead text-muted mb-4">
+                <p class="lead text-muted mb-4 mx-auto" style="max-width: 650px;">
                     HireHub is the dedicated recruitment and job search portal connecting students, graduates, and professionals with verified employers.
                 </p>
 
                 <!-- Search Bar -->
-                <form action="<?= base_url('jobs/index.php') ?>" method="GET" class="card border rounded-pill shadow-sm p-2 bg-body">
+                <form action="<?= base_url('jobs/index.php') ?>" method="GET" class="card border rounded-pill shadow-sm p-2 bg-body mx-auto" style="max-width: 780px;">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-5">
                             <div class="input-group ps-3">
                                 <span class="input-group-text bg-transparent border-0 text-muted ps-0"><i class="bi bi-search"></i></span>
-                                <input type="text" name="q" class="form-control border-0 shadow-none ps-0" placeholder="Job title or keywords...">
+                                <input type="text" name="q" class="form-control bg-transparent border-0 shadow-none ps-0" placeholder="Job title or keywords...">
                             </div>
                         </div>
                         <div class="col-md-4 border-start-md">
                             <div class="input-group ps-2">
                                 <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-geo-alt"></i></span>
-                                <input type="text" name="loc" class="form-control border-0 shadow-none ps-0" placeholder="Location or Remote">
+                                <input type="text" name="loc" class="form-control bg-transparent border-0 shadow-none ps-0" placeholder="Location or Remote">
                             </div>
                         </div>
-                        <div class="col-md-3 text-end pe-2">
-                            <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 fw-semibold">Search Jobs</button>
+                        <div class="col-md-3 text-end pe-1">
+                            <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 px-3 fw-semibold text-nowrap">Search Jobs</button>
                         </div>
                     </div>
                 </form>
 
-                <div class="mt-4 d-flex flex-wrap gap-2 align-items-center">
+                <div class="mt-4 d-flex flex-wrap gap-2 align-items-center justify-content-center">
                     <span class="text-muted small fw-semibold me-2">Popular:</span>
                     <a href="<?= base_url('jobs/index.php?q=PHP') ?>" class="badge bg-body-secondary text-body text-decoration-none rounded-pill px-3 py-2 border">PHP</a>
                     <a href="<?= base_url('jobs/index.php?q=Internship') ?>" class="badge bg-body-secondary text-body text-decoration-none rounded-pill px-3 py-2 border">Internship</a>
                     <a href="<?= base_url('jobs/index.php?q=Junior+Developer') ?>" class="badge bg-body-secondary text-body text-decoration-none rounded-pill px-3 py-2 border">Junior Developer</a>
                     <a href="<?= base_url('jobs/index.php?q=Remote') ?>" class="badge bg-body-secondary text-body text-decoration-none rounded-pill px-3 py-2 border">Remote</a>
-                </div>
-            </div>
-
-            <div class="col-lg-5 text-center d-none d-lg-block">
-                <div class="p-4 bg-body-tertiary rounded-4 border shadow-sm">
-                    <div class="p-4 text-start">
-                        <div class="d-flex align-items-center gap-3 mb-4">
-                            <div class="brand-icon" style="width: 48px; height: 48px; background: var(--hh-primary); color: #FFF; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                                <i class="bi bi-briefcase"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-0 fw-bold">Verified Recruitment</h5>
-                                <small class="text-muted">Strict employer validation & policy oversight</small>
-                            </div>
-                        </div>
-
-                        <div class="hh-activity-item p-3 mb-3 border rounded-3 bg-body">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="hh-company-logo">TC</div>
-                                <div>
-                                    <div class="fw-bold small">Junior Web Developer</div>
-                                    <div class="text-muted" style="font-size: 0.75rem;">TechCorp Solutions • Hybrid</div>
-                                </div>
-                            </div>
-                            <span class="hh-badge hh-badge-hired">Active</span>
-                        </div>
-
-                        <div class="hh-activity-item p-3 mb-0 border rounded-3 bg-body">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="hh-company-logo text-info">IN</div>
-                                <div>
-                                    <div class="fw-bold small">Software Intern</div>
-                                    <div class="text-muted" style="font-size: 0.75rem;">Campus Dev Guild • Remote</div>
-                                </div>
-                            </div>
-                            <span class="hh-badge hh-badge-shortlisted">Internship</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

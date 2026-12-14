@@ -72,7 +72,7 @@ require_once __DIR__ . '/includes/navbar.php';
                     <div class="col-sm-6">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-check-circle-fill text-primary"></i>
-                            <span class="fw-medium">JobHunty-inspired UI</span>
+                            <span class="fw-medium">Modern, Responsive UI</span>
                         </div>
                     </div>
                     <div class="col-sm-6">
