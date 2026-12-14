@@ -89,8 +89,8 @@ if ($currentUser && $currentUser['role'] === 'employer') {
             <i class="bi bi-moon-stars hh-theme-icon"></i>
         </button>
 
-        <!-- Sidebar Toggle (Desktop & Mobile) -->
-        <button class="hh-icon-btn" id="hhSidebarToggle" aria-label="Toggle Navigation" title="Toggle Menu">
+        <!-- Mobile Sidebar Toggle -->
+        <button class="hh-icon-btn d-lg-none" id="hhSidebarToggle" aria-label="Toggle Navigation" title="Toggle Menu">
             <i class="bi bi-list fs-5"></i>
         </button>
     </div>
