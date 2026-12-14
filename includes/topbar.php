@@ -24,14 +24,8 @@ if ($currentUser && $currentUser['role'] === 'employer') {
 }
 ?>
 <header class="hh-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <!-- Sidebar Toggle (Desktop & Mobile) -->
-        <button class="hh-icon-btn" id="hhSidebarToggle" aria-label="Toggle Navigation" title="Toggle Sidebar">
-            <i class="bi bi-list fs-5"></i>
-        </button>
-        <div style="min-width: 0;">
-            <h1 class="hh-page-title text-truncate"><?= e($pageTitle ?? 'Dashboard') ?></h1>
-        </div>
+    <div class="d-flex align-items-center gap-3" style="min-width: 0;">
+        <h1 class="hh-page-title text-truncate"><?= e($pageTitle ?? 'Dashboard') ?></h1>
     </div>
 
     <div class="hh-topbar-actions">
@@ -93,6 +87,11 @@ if ($currentUser && $currentUser['role'] === 'employer') {
         <!-- Dark / Light Theme Toggle -->
         <button class="hh-icon-btn hh-theme-toggle" type="button" title="Toggle Light / Dark Mode">
             <i class="bi bi-moon-stars hh-theme-icon"></i>
+        </button>
+
+        <!-- Sidebar Toggle (Desktop & Mobile) -->
+        <button class="hh-icon-btn" id="hhSidebarToggle" aria-label="Toggle Navigation" title="Toggle Menu">
+            <i class="bi bi-list fs-5"></i>
         </button>
     </div>
 </header>
