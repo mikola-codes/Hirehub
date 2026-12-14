@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <h5 class="modal-title fw-bold">Edit Category: <?= e($cat['name']) ?></h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
-                                <form action="<?= base_url('actions/admin-category-save.php') ?>" method="POST">
+                                <form action="<?= base_url('actions/admin-category-save.php') ?>" method="POST" enctype="multipart/form-data">
                                     <div class="modal-body p-4">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="category_id" value="<?= $cat['id'] ?>">
@@ -102,7 +102,7 @@ require_once __DIR__ . '/../includes/header.php';
                                                 <span class="input-group-text bg-body-tertiary"><i class="bi <?= e($cat['icon_class'] ?: 'bi-briefcase') ?> text-primary fs-5 hh-icon-preview"></i></span>
                                                 <input type="text" class="form-control hh-icon-input" name="icon" value="<?= e($cat['icon_class'] ?: 'bi-briefcase') ?>" placeholder="e.g. bi-code-slash">
                                             </div>
-                                            <div class="d-flex flex-wrap gap-1 p-2 border rounded-3 bg-body-tertiary">
+                                            <div class="d-flex flex-wrap gap-1 p-2 border rounded-3 bg-body-tertiary mb-2">
                                                 <?php
                                                 $presetIcons = ['bi-code-slash', 'bi-palette', 'bi-briefcase', 'bi-megaphone', 'bi-book', 'bi-gear', 'bi-heart-pulse', 'bi-headset', 'bi-graph-up', 'bi-laptop', 'bi-building', 'bi-shield-check', 'bi-cash-stack', 'bi-truck', 'bi-camera', 'bi-tools'];
                                                 foreach ($presetIcons as $pIcon): ?>
@@ -111,6 +111,8 @@ require_once __DIR__ . '/../includes/header.php';
                                                     </button>
                                                 <?php endforeach; ?>
                                             </div>
+                                            <label class="form-label small text-muted mb-1">Or upload a custom image (PNG, JPG, WEBP, SVG):</label>
+                                            <input type="file" class="form-control form-control-sm" name="icon_image" accept="image/png,image/jpeg,image/webp,image/svg+xml">
                                         </div>
 
                                         <div class="form-check">

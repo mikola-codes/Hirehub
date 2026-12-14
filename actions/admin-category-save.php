@@ -23,6 +23,22 @@ $name        = trim($_POST['name'] ?? '');
 $icon        = trim($_POST['icon'] ?? 'bi-briefcase');
 $isActive    = isset($_POST['is_active']) ? 1 : 0;
 
+// Handle optional custom icon image upload
+if (!empty($_FILES['icon_image']['name']) && $_FILES['icon_image']['error'] === UPLOAD_ERR_OK) {
+    $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/svg+xml' => 'svg'];
+    $mime = mime_content_type($_FILES['icon_image']['tmp_name']);
+    if (isset($allowed[$mime]) && $_FILES['icon_image']['size'] <= 2 * 1024 * 1024) {
+        $uploadDir = __DIR__ . '/../assets/uploads/categories/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0775, true);
+        }
+        $filename = 'cat_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $allowed[$mime];
+        if (move_uploaded_file($_FILES['icon_image']['tmp_name'], $uploadDir . $filename)) {
+            $icon = 'assets/uploads/categories/' . $filename;
+        }
+    }
+}
+
 if (empty($name)) {
     flash_set('danger', 'Category name is required.');
     redirect('admin/categories.php');

@@ -35,12 +35,6 @@ if ($currentUser && $currentUser['role'] === 'employer') {
             <span><?= date('M d, Y') ?></span>
         </div>
 
-        <!-- Back to Homepage -->
-        <a href="<?= base_url() ?>" class="btn btn-outline-secondary hh-btn-pill d-none d-sm-inline-flex align-items-center gap-2 text-nowrap">
-            <i class="bi bi-arrow-left"></i>
-            <span>Back to homepage</span>
-        </a>
-
         <!-- In-App Notification Bell -->
         <div class="dropdown">
             <button class="hh-icon-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">

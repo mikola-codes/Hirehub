@@ -81,9 +81,9 @@ require_once __DIR__ . '/../includes/header.php';
 
             <!-- Role Pills -->
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-                <ul class="nav nav-pills gap-2 border-bottom pb-3 pb-md-0 border-md-0">
+                <ul class="nav nav-pills gap-2 flex-nowrap overflow-x-auto pb-2 pb-md-0">
                     <li class="nav-item">
-                        <a class="nav-link rounded-pill px-3 <?= $roleFilter === 'all' ? 'active' : '' ?>" href="<?= base_url('admin/users.php?role=all') ?>">
+                        <a class="nav-link rounded-pill px-3 text-nowrap <?= $roleFilter === 'all' ? 'active' : '' ?>" href="<?= base_url('admin/users.php?role=all') ?>">
                             All Users <span class="badge bg-secondary-subtle text-secondary ms-1"><?= $countTotal ?></span>
                         </a>
                     </li>

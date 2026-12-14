@@ -98,8 +98,12 @@ try {
                 <div class="col-6 col-md-4 col-lg-3">
                     <a href="<?= base_url('jobs/index.php?category=' . e($cat['id'])) ?>" class="card h-100 border rounded-3 p-3 text-decoration-none text-body bg-body hover-elevate">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="p-2 rounded-2 bg-primary-subtle text-primary fs-4 flex-shrink-0">
-                                <i class="bi <?= e($cat['icon_class']) ?>"></i>
+                            <div class="p-2 rounded-2 bg-primary-subtle text-primary fs-4 flex-shrink-0 d-flex align-items-center justify-content-center overflow-hidden" style="width: 44px; height: 44px;">
+                                <?php if (!empty($cat['icon_class']) && str_contains($cat['icon_class'], '/')): ?>
+                                    <img src="<?= base_url($cat['icon_class']) ?>" alt="<?= e($cat['name']) ?>" class="w-100 h-100 object-fit-cover rounded-2">
+                                <?php else: ?>
+                                    <i class="bi <?= e($cat['icon_class']) ?>"></i>
+                                <?php endif; ?>
                             </div>
                             <div class="flex-grow-1" style="min-width: 0;">
                                 <h6 class="fw-bold mb-0 text-truncate" title="<?= e($cat['name']) ?>"><?= e($cat['name']) ?></h6>
