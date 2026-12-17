@@ -90,6 +90,19 @@ require_once __DIR__ . '/../includes/header.php';
                         </form>
                     </div>
                 </div>
+
+                <!-- Appearance & Theme -->
+                <div class="col-12">
+                    <div class="card hh-card p-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                        <div>
+                            <h5 class="fw-bold mb-1"><i class="bi bi-palette text-primary me-2"></i>Appearance & Theme</h5>
+                            <p class="text-muted small mb-0">Switch between Light Mode and Dark Mode across your HireHub workspace.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold hh-theme-toggle text-nowrap">
+                            <i class="bi bi-moon-stars hh-theme-icon me-1"></i> Toggle Dark / Light Mode
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
