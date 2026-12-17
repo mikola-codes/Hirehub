@@ -78,11 +78,6 @@ if ($currentUser && $currentUser['role'] === 'employer') {
             </div>
         </div>
 
-        <!-- Dark / Light Theme Toggle -->
-        <button class="hh-icon-btn hh-theme-toggle" type="button" title="Toggle Light / Dark Mode">
-            <i class="bi bi-moon-stars hh-theme-icon"></i>
-        </button>
-
         <!-- Mobile Sidebar Toggle -->
         <button class="hh-icon-btn d-lg-none" id="hhSidebarToggle" aria-label="Toggle Navigation" title="Toggle Menu">
             <i class="bi bi-list fs-5"></i>
