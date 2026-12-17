@@ -1,132 +1,160 @@
 # HireHub — Web-Based Job Posting and Recruitment Portal
 
 ![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat&logo=php&logoColor=white)
-![Database](https://img.shields.io/badge/Database-MariaDB%2010.4%20%2F%20MySQL-003545?style=flat&logo=mariadb&logoColor=white)
+![Database](https://img.shields.io/badge/Database-MariaDB%20%2F%20MySQL-003545?style=flat&logo=mariadb&logoColor=white)
+![Server](https://img.shields.io/badge/Server-Apache2%20on%20Ubuntu-E95420?style=flat&logo=ubuntu&logoColor=white)
 ![UI Framework](https://img.shields.io/badge/UI-Bootstrap%205.3-7952B3?style=flat&logo=bootstrap&logoColor=white)
 ![Compliance](https://img.shields.io/badge/Compliance-RA%2010173%20(DPA%202012)-0D6EFD?style=flat)
 ![Architecture](https://img.shields.io/badge/Architecture-Procedural%20PHP%20%2B%20PDO-success?style=flat)
 
-**HireHub** is an enterprise-grade recruitment portal designed specifically for university students, recent graduates, verified corporate employers, and academic administrators. Engineered in pure procedural **PHP 8.2 with PDO** (zero frameworks, zero composer dependencies), HireHub runs completely portable in standard **XAMPP** environments while implementing JobHunty-inspired UI aesthetics, native dark/light mode, and strict compliance with the **Philippine Data Privacy Act of 2012 (RA 10173)**.
-
 ---
 
-## 🌟 Key Features & Role Matrix
+## 1. Project Overview
 
-### 🎓 1. Job Seeker Module
-- **Candidate Dashboard:** Metric summary cards, application status breakdown donut chart, upcoming interview alerts, and recent application history.
-- **Pure SQL Recommendation Engine:** Rule-based algorithm ranking jobs by matching the student's listed skills against job requirements (+1 point per skill match).
-- **Profile & Resume Builder:** Demographics editor, skill tags, dynamic modal-driven work experience and education timelines.
-- **Simulated School Verification (Zero-External-SMTP):** On-screen 6-digit confirmation code verification for campus email addresses, immediately granting a **Verified Campus Student** badge.
-- **Secure PDF Resume Vault:** 5MB file ceiling, MIME validation, hashed filename storage, primary resume toggle, and soft-delete capabilities.
-- **Application Tracker & Timeline:** Real-time stage tracking (Submitted, Under Review, Shortlisted, Interview, Hired, Rejected, Withdrawn) with complete chronological audit history.
-- **Interviews Timetable:** Track upcoming and completed interviews with direct meeting links (Google Meet/Zoom) and preparation instructions.
-- **Settings & Privacy:** Password updates and RA 10173 account deactivation with automatic profile anonymization.
+**HireHub** is a full-stack, self-contained web-based job posting and recruitment portal built in **procedural PHP 8.2 with PDO** and **MariaDB/MySQL**, requiring zero external PHP frameworks or Composer packages. It connects university students, graduates, and job seekers with verified employers under administrator governance, while complying with the **Philippine Data Privacy Act of 2012 (RA 10173)**.
 
-### 🏢 2. Employer Module
-- **Recruitment Dashboard:** Active openings counter, total candidates, pending review queue, and verification status alerts.
-- **Company Branding & Profile:** Company name, industry classification, employee size, office location, website URL, bio, and company logo upload.
-- **Documentary Verification:** Upload business registration documents (SEC / DTI Certificate, BIR Form 2303, Mayor's Permit) with administrative review status tracking.
-- **Job Vacancy Wizard:** Comprehensive posting editor with salary range (Min/Max/Period/Negotiable), deadline picker, employment type, workplace type (On-site/Hybrid/Remote), and comma-separated skill tagging.
-- **Candidate Pipeline:** Filter candidates by job opening and recruitment stage with live count badges.
-- **Candidate Evaluation:** 360° applicant review, secure resume download via `download.php`, private internal team notes (`application_notes`), and interview scheduling modal.
-- **Interview Management:** Schedule candidate meetings (Virtual, In-Person, Phone) with automated candidate notifications.
+## 2. Objectives and Purpose
 
-### 🛡️ 3. Administrator Governance Module
-- **Executive Dashboard:** Global platform analytics (Total Users, Seekers, Employers, Active Jobs, Pending Approvals).
-- **User Directory:** Search and filter users by role and status, with an account status toggle modal (Active, Inactive, Suspended) and anti-self-lockout protection.
-- **Employer Verification Queue:** Review submitted SEC/BIR/Mayor's permits with one-click approval or rejection with audit feedback.
-- **Job Moderation Queue:** Review pending job vacancies from unverified employers, approving them for public search or declining with moderation notes.
-- **Job Categories Taxonomy:** Full CRUD for industry categories with slug generation and Bootstrap Icon selection.
-- **Public Inquiry Management:** Read, reply via email, filter, and moderate inquiries submitted through the contact form.
-- **Security Audit Logs:** Chronological event logs in `activity_logs` tracking user actions, administrative moderation, IP addresses, and timestamps.
+- **Eliminate Recruitment Fraud:** Enforce two-stage administrative verification of employer business documents (SEC/DTI/BIR) and job post moderation before listings go public.
+- **Empower Student Talent:** Provide institutional campus email verification badges and a SQL-based skill recommendation engine.
+- **Centralize Hiring Pipelines:** Streamline job posting, resume management, application status tracking, interview scheduling, and CSV reporting in one portal.
 
----
+## 3. Key Features
 
-## 🔒 Security Architecture
+- **Public Portal:** Keyword/location/category/type job search (`jobs/index.php`), automatic expiry filtering (`deadline >= CURDATE()`), company directory (`companies/index.php`), and contact form (`contact.php`).
+- **Job Seeker Module (`job-seeker/`):** Profile builder with photo upload (`assets/uploads/avatars/`), education/experience timelines, skill tags, `.htaccess`-protected PDF resume vault, simulated 6-digit campus email verification, SQL skill-matched job recommendations, application tracker, and interview timetable.
+- **Employer Module (`employer/`):** Company branding & logo upload (`assets/uploads/logos/`), business document verification, job posting wizard with skill tagging, candidate pipeline with private evaluation notes, interview scheduling, and **CSV applicant export** (`actions/export-applicants.php`).
+- **Administrator Module (`admin/`):** Executive dashboard with clickable KPIs, user management with anti-self-lockout & **CSV user export** (`actions/export-users.php`), employer & job moderation queues, job categories CRUD with visual icon picker & custom image upload (`assets/uploads/categories/`), contact message management, and security audit logs (`activity_logs`).
+- **Theme & UX:** Light/Dark mode switcher inside Account Settings for all roles, responsive mobile sidebar drawer, and form submit loading spinners.
 
-- **Role-Based Access Control (RBAC):** Centralized authorization guards (`require_login()`, `require_role('seeker')`, `require_role('employer')`, `require_role('admin')`) preventing privilege escalation.
-- **Anti-IDOR Document Delivery:** Candidate resumes and business documents are quarantined in `private_uploads/` protected by an Apache `.htaccess` (`Require all denied`). File streaming is strictly arbitrated by `download.php` validating owner, hiring employer, or admin roles.
-- **CSRF Token Engine:** Cryptographically secure, session-bound CSRF tokens validated on all state-changing POST requests.
-- **SQL Injection Prevention:** 100% parameterized queries using PDO prepared statements.
-- **XSS Sanitization:** Global `e()` HTML escaping on all dynamic outputs.
-- **Bcrypt Password Hashing:** Secure credential storage using `password_hash()` and `password_verify()`.
+> For a detailed breakdown, see [docs/FEATURES.md](docs/FEATURES.md).
 
----
+## 4. Technologies Used
 
-## 🚀 Local Installation & Setup Guide (XAMPP)
+| Layer | Technology |
+| :--- | :--- |
+| **Backend** | PHP 8.2+ (Procedural, PDO Prepared Statements) |
+| **Database** | MariaDB / MySQL (`InnoDB`, `utf8mb4_unicode_ci`) |
+| **Frontend** | HTML5, CSS3 (`theme.css`, `app.css`), Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Inter Font, Vanilla JS |
+| **Web Server** | Apache2 (`mod_rewrite`, `.htaccess` access control) |
+| **Hosting** | Ubuntu Linux (Oracle VirtualBox Host-Only Adapter / WSL) or Windows XAMPP |
 
-### Prerequisites
-- [XAMPP](https://www.apachefriends.org/) (PHP 8.2+, Apache, MariaDB/MySQL)
-- Git (optional, for version control)
+## 5. System Requirements
 
-### Step 1: Place Files in XAMPP `htdocs`
-Copy the project folder into your XAMPP web directory:
-```
-C:\xampp\htdocs\hirehub\
-```
+- **PHP:** 8.2 or higher (`pdo_mysql`, `mbstring`, `xml`, `curl`, `fileinfo`)
+- **Database:** MariaDB 10.4+ or MySQL 8.0+
+- **Web Server:** Apache 2.4+ with `AllowOverride All` and `mod_rewrite` enabled
 
-### Step 2: Start Apache & MySQL
-Open the **XAMPP Control Panel** and click **Start** for both **Apache** and **MySQL**.
+## 6. Project Structure
 
-### Step 3: Import Database
-1. Open your browser and navigate to **phpMyAdmin**:  
-   `http://localhost/phpmyadmin/`
-2. Create a new database named **`hirehub_db`** with collation **`utf8mb4_unicode_ci`**.
-3. Select `hirehub_db`, go to the **Import** tab, and choose the file:  
-   `C:\xampp\htdocs\hirehub\database\hirehub_db.sql`
-4. Click **Import** (creates all 21 tables and loads initial seed data).
-
-### Step 4: Access HireHub
-Open your web browser and navigate to:  
-👉 **`http://localhost/hirehub/`**
-
----
-
-## 🔑 Demo Quick-Fill Credentials (For Defense Presentations)
-
-The login page (`auth/login.php`) includes convenient one-click **Demo Quick-Fill Buttons** for seamless evaluation:
-
-| Role | Demo Email | Password | Primary Purpose |
-| :--- | :--- | :--- | :--- |
-| **Job Seeker** | `seeker@student.local` | `Seeker123!` | Test candidate dashboard, skills matching, campus badge verification, and job applications. |
-| **Employer** | `employer@techcorp.local` | `Employer123!` | Test vacancy creation, applicant review, internal notes, and interview scheduling. |
-| **Administrator** | `admin@hirehub.local` | `Admin123!` | Test employer documentary approvals, job moderation, category management, and audit logs. |
-
----
-
-## 📁 Project Directory Structure
-
-```
-hirehub/
-├── actions/                  # Server-side POST action handlers (CSRF protected)
-├── admin/                    # Administrator governance & moderation views
-├── assets/                   # CSS (theme tokens & layout), JS (theme engine), images
-├── auth/                     # Authentication views (Login, Register, Logout)
-├── companies/                # Public company directory and profiles
-├── config/                   # PDO database singleton connection
-├── database/                 # hirehub_db.sql (21 tables schema & seeds)
-├── employer/                 # Employer recruitment dashboard & applicant tools
-├── includes/                 # Headers, footers, navbars, sidebars, topbars, auth-guard
-├── job-seeker/               # Candidate dashboard, profile builder, resume vault
-├── jobs/                     # Public job discovery search and vacancy details
-├── private_uploads/          # Quarantined document vault (.htaccess Require all denied)
-│   ├── employer-docs/        # Stored business permits (SEC, BIR 2303, Mayor's Permit)
-│   └── resumes/              # Stored candidate PDF resumes
-├── about.php                 # Public About Us & mission page
-├── contact.php               # Public contact & support inquiry form
-├── download.php              # Anti-IDOR secure file delivery streamer
-└── index.php                 # Public landing page with hero & featured vacancies
+```text
+Hirehub/
+├── actions/                  # POST form handlers & CSV export endpoints (35 scripts)
+├── admin/                    # Administrator governance pages (8 pages)
+├── assets/
+│   ├── css/                  # theme.css (light/dark tokens), app.css (layout & components)
+│   ├── js/                   # theme.js (theme switcher, sidebar drawer, submit spinners)
+│   └── uploads/              # Public uploads (logos/, avatars/, categories/)
+├── auth/                     # login.php, register.php, logout.php
+├── companies/                # Public company directory & profile pages
+├── config/                   # database.php (PDO singleton + optional local.php loader)
+├── database/                 # hirehub_db.sql (21-table schema + seed data)
+├── docs/                     # Detailed technical documentation & Mermaid diagrams
+├── employer/                 # Employer recruitment & pipeline pages (10 pages)
+├── includes/                 # auth-guard.php, csrf.php, functions.php, header/navbar/sidebar/topbar/footer
+├── job-seeker/               # Job seeker dashboard, profile, resume, applications (9 pages)
+├── jobs/                     # Public job search (index.php) & details (details.php)
+├── private_uploads/          # .htaccess-protected resumes/ and employer-docs/
+├── about.php                 # Platform overview page
+├── contact.php               # Public inquiry form
+├── download.php              # Authorized file streaming controller (anti-IDOR)
+└── index.php                 # Public landing page
 ```
 
----
+## 7. Installation and Setup Instructions
 
-## 📜 Compliance & Legal
+1. Clone the repository into your Apache web root (e.g., `/var/www/html/hirehub` on Ubuntu or `C:\xampp\htdocs\hirehub` on Windows).
+2. Import `database/hirehub_db.sql` into MariaDB/MySQL.
+3. Configure your database credentials in `config/local.php` (see [Environment Configuration](#13-environment-configuration)).
+4. Ensure `assets/uploads/` and `private_uploads/` are writable by the web server (`www-data`).
 
-Developed in compliance with the **Philippine Data Privacy Act of 2012 (Republic Act No. 10173)**. User consent timestamps are explicitly audited, candidate personal data is shielded behind multi-tier access controls, and full account deactivation with anonymization is accessible to all registered data subjects.
+> Full step-by-step Ubuntu VirtualBox & Windows XAMPP instructions: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
----
+## 8. Database Configuration
 
-## 👥 Authors & Capstone Project Information
-- **Project Name:** HireHub — Web-Based Job Posting and Recruitment Portal
-- **Target Platform:** Procedural PHP 8 / MariaDB / Apache (XAMPP)
-- **Year:** 2026
+`config/database.php` provides a shared PDO singleton (`getDBConnection()`) with `PDO::ERRMODE_EXCEPTION`, `PDO::FETCH_ASSOC`, and `PDO::ATTR_EMULATE_PREPARES => false`. If `config/local.php` exists, it is loaded first to override default constants (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_CHARSET`).
+
+## 9. Database Structure
+
+`hirehub_db` consists of **21 normalized InnoDB tables**:
+- **Users & Profiles:** `users`, `job_seeker_profiles`, `seeker_education`, `seeker_experience`, `seeker_skills`, `school_verifications`, `resumes`, `employer_profiles`, `employer_documents`
+- **Jobs & Applications:** `job_categories`, `jobs`, `job_skills`, `applications`, `application_status_history`, `application_notes`, `interviews`, `saved_jobs`
+- **Governance & Logs:** `notifications`, `job_reports`, `activity_logs`, `contact_messages`
+
+> Full table reference and Mermaid ERD: [docs/DATABASE.md](docs/DATABASE.md).
+
+## 10. User Roles and Permissions
+
+HireHub enforces Role-Based Access Control via `includes/auth-guard.php` (`require_login()`, `require_role()`, `require_guest()`):
+- **Public / Guest:** Browse approved, non-expired jobs and verified companies; submit contact inquiries.
+- **Job Seeker (`seeker`):** Manage profile/photo/skills, upload PDF resumes, verify campus email, apply/bookmark/withdraw, track interviews.
+- **Employer (`employer`):** Manage company profile/logo, upload verification docs, post jobs, review applicants, schedule interviews, export CSV.
+- **Administrator (`admin`):** Moderate employers and jobs, manage users and categories, view audit logs, export CSV.
+
+> Full permission matrix: [docs/USER_ROLES.md](docs/USER_ROLES.md).
+
+## 11. System Workflow
+
+End-to-end workflows cover Authentication, Employer Verification & Job Publishing, and the Seeker Application & Interview Pipeline.
+
+> Detailed sequence and Mermaid flowcharts: [docs/SYSTEM_WORKFLOW.md](docs/SYSTEM_WORKFLOW.md).
+
+## 12. Application Architecture
+
+HireHub follows a 3-tier architecture separating presentation (`includes/`, `assets/`), application logic (`actions/`, `download.php`), and relational data (`hirehub_db`).
+
+> Architecture diagram and design principles: [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md).
+
+## 13. Environment Configuration
+
+Create `config/local.php` (git-ignored) for environment-specific database credentials:
+
+```php
+<?php
+define('DB_HOST', '127.0.0.1');
+define('DB_NAME', 'hirehub_db');
+define('DB_USER', '<YOUR_DB_USER>');
+define('DB_PASS', '<YOUR_DB_PASSWORD>');
+```
+
+## 14. Running the Application
+
+- **Ubuntu VirtualBox (Host-Only Adapter):** `http://<VM_IP>/hirehub/` (e.g., `http://192.168.56.101/hirehub/`)
+- **Windows XAMPP:** `http://localhost/hirehub/`
+
+## 15. Troubleshooting
+
+- **Database connection failed (`Access denied for user 'root'@'localhost'`):** Create `config/local.php` with your dedicated MariaDB user (`hirehub_user`) and password.
+- **Permission denied on file uploads:** Run `sudo chown -R www-data:www-data /var/www/html/hirehub/assets/uploads /var/www/html/hirehub/private_uploads`.
+- **`.htaccess` not blocking `private_uploads/`:** Ensure `mod_rewrite` is enabled and `AllowOverride All` is set in Apache's virtual host config.
+
+## 16. Security Considerations
+
+- **PDO Prepared Statements:** Used across all database queries to prevent SQL injection.
+- **CSRF Protection:** `csrf_field()` and `csrf_verify()` validate tokens on state-changing `POST` requests.
+- **XSS Prevention:** All dynamic output is escaped via `e()` (`htmlspecialchars`).
+- **Anti-IDOR File Streaming:** `private_uploads/` denies direct HTTP access via `.htaccess`; `download.php` verifies session ownership/role before streaming files.
+- **Bcrypt Hashing & Hardened Sessions:** `password_hash()` / `password_verify()` and `httponly`, `samesite=Lax` session cookies.
+
+## 17. Documentation Index
+
+- [System Overview & Architecture](docs/SYSTEM_OVERVIEW.md)
+- [System Workflows & Diagrams](docs/SYSTEM_WORKFLOW.md)
+- [Database Schema & ERD](docs/DATABASE.md)
+- [Implemented Features](docs/FEATURES.md)
+- [User Roles & Permissions](docs/USER_ROLES.md)
+- [Installation & Deployment Guide](docs/INSTALLATION.md)
+
+## 18. Developers / Contributors
+
+- **mikola-codes** — Project Author & Developer ([GitHub](https://github.com/mikola-codes/Hirehub))
